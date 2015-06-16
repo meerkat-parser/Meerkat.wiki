@@ -61,7 +61,7 @@ val E: Nonterminal
       )
 ```
 Here, we defined a nonterminal parser `E`. As in Scala, recursive definitions should have the return type,
-we have specified the return type as `val E: Nonterminal`. The `|` and '~' combinators as usual represent alternative and sequence. The `syn` function defines a syntactic construct and is essential in dealing with
+we have specified the return type as `val E: Nonterminal`. The `|` and `~` combinators as usual represent alternative and sequence. The `syn` function defines a syntactic construct and is essential in dealing with
 left recursion and memoization. In Meerkat parsers, terminals can be represented by String, as in `"^"` or
 regular expressions, as in `"[0-9]".r`.
 
