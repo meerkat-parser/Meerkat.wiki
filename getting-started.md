@@ -45,4 +45,24 @@ In this table, `^` has the highest priority and is right associative, meaning th
 as `1^(2^3)`, and not as `(1^2)^3`. The operator precedence decreases from top to down, i.e., `^` has the highest and `+` and `-` have the lowest precedence. Operators with the same precedence level are shown in the same row, e.g., `*` and `/`, which are left associative and left associative with regard to each other, meaning that 
 `1*3/4` should be grouped as `(1*3)/4` and not `1*(3/4)`.
 
+Meerkat parsers enable you to directly encode the natural grammar of expressions and operator precedence in Scala.
+Let's first start by writing the grammar in combinator style in Scala:
+
+```scala
+val E: Nonterminal
+= syn ( E ~ "^" ~ E
+      | "-" ~ E
+      | E ~ "*" ~ E 
+      | E ~ "/" ~ E 
+      | E ~ "+" ~ E 
+      | E ~ "-" ~ E
+      | "(" ~ E ~ ")"
+      | "[0-9]".r 
+      )
+```
+Here, we defined a nonterminal parser `E`. As in Scala, recursive definitions should have the return type,
+we have specified the return type as `val E: Nonterminal`. The `|` and '~' combinators as usual represent alternative and sequence. The `syn` function defines a syntactic construct and is essential in dealing with
+left recursion and memoization. In Meerkat parsers, terminals can be represented by String, as in `"^"` or
+regular expressions, as in `"[0-9]".r`.
+
 
