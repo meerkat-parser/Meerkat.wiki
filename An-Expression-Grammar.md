@@ -1,5 +1,3 @@
-## An expression grammar
-
 As a first step in building a parser for an expression grammar, we define an Algebraic Data Type (ADT), represented by the following Scala case classes:
 
 ```scala
