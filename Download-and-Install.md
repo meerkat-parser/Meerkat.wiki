@@ -13,4 +13,4 @@ If you want to write a parser using the Meerkat library, add the following depen
 "org.bitbucket.inkytonik.dsinfo" %% "dsinfo" % "0.4.0"
 ```
 
-Also, set the Scala version to 2.11: `scalaVersion := "2.11.6"`
+Also, set the Scala version to 2.11 in your SBT file: `scalaVersion := "2.11.6"`
