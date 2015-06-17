@@ -1,6 +1,6 @@
 Welcome to the Meerkat wiki!
 
-* [Download and Install](installation)
+* [Download and Install](download-and-install)
 * [Getting started](getting-started)
 * [Basic Combinators](basic-combinators)
 * [Operator Precedence](operator-precedence)
