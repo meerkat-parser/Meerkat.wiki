@@ -3,16 +3,12 @@ We use some small examples to show how you can start using Meerkat parsers. Chec
 [Scala IDE](http://scala-ide.org/) or [IntelliJ IDEA](https://www.jetbrains.com/idea/features/scala.html) to run these examples.
 
 ### Imports
-The first step is to create a Scala Object and add the necessary imports:
+The first step is to create a Scala file and add the necessary imports:
 
 ```scala
 import org.meerkat.Syntax._
 import org.meerkat.parsers._
 import Parsers._
-
-object MeerkatExample {
-  // Parser definitions come here
-}
 ```
 
 ### Balanced parenthesis
@@ -43,8 +39,12 @@ parse(S, "(())") match {
 ```
 
 A `ParseSuccess` contains the root of the created parse tree, accessible via `root`, and some statistics about parsing, such as the number of nodes in the parse tree and ambiguities. 
-The format of the parse trees Meerkat Parsers produce is explained [here](https://github.com/Anastassija/Meerkat/wiki/parse-tree) in detail. In this section, we just show how you
+The format of the parse trees Meerkat Parsers produce is explained [here](https://github.com/Anastassija/Meerkat/wiki/parse-tree) in detail. In the next section section, we show how you
 can traverse the parse tree and pretty print the brackets.
+
+### Pretty printing balanced parentheses
+
+
 
 
 
