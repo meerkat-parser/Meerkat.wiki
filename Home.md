@@ -3,7 +3,7 @@ Welcome to the Meerkat wiki!
 * [Download and Install](download-and-install)
 * [Getting started](getting-started)
 * [Basic Combinators](basic-combinators)
-* [Layout (Whitspace and Comment)(layout)
+* [Layout (Whitspace and Comment)](layout)
 * [Operator Precedence](operator-precedence)
 * [Scannerless combinators](scannerless-combinators)
 * [Benchmark](benchmark)
