@@ -28,7 +28,7 @@ the recursion in the first alternative. The `~` combinator defines the sequence 
 Note that the `~` combinator also allows arbitrary whitespace and comments between the symbols. The default whitespace and comment (which we refer to as **Layout**) can be redefined by the user. More information on
 Layout insertion in the Meerkat library can be found [here](https://github.com/Anastassija/Meerkat/wiki/layout).
 
-We can parse an input string, say "(())", using the `parse` method. The parse function returns an instance of
+We can parse an input string, say `(())`, using the `parse` method. The parse function returns an instance of
 `Either[ParseError, ParseSuccess]` which encapsulates either a parse success or a parse error. We can use Scala pattern matching to process the result of parsing:
 
 ```scala
@@ -44,7 +44,16 @@ can traverse the parse tree and pretty print the brackets.
 
 ### Pretty printing balanced parentheses
 
-
+```scala
+def prettyPrint(t: Tree): String = t match {
+   // S ::= "(" S ")"
+   case Appl(Prod(Sort("S"), List(Term("("), Term("S"), Term(")")), List(_, S, _)) =>  """|(
+                                                                                          |  ${prettyPrint()}
+                                                                                          |)""".stripMargin
+   // S ::= epsilon
+   case Appl(Prod(Sort("S"), List()), _)                                           => ""
+}
+```
 
 
 
