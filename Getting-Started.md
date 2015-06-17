@@ -21,8 +21,9 @@ write the grammar in Scala using the Meerkat library:
 
 ```scala
 val S: Nonterminal = 
-  syn ( "(" ~ S ~ ")" )
+  syn ( "(" ~ S ~ ")"
       | epsilon
+      )
 ```
 
 The `syn` function defines a nonterminal and assigns it to `S`. Since the definition of `S` is recursive, we
@@ -31,6 +32,17 @@ the recursion in the first alternative. The `~` combinator defines the sequence 
 Note that the `~` combinator also allows arbitrary whitespace and comments between the symbols. The default whitespace and comment (which we refer to as **Layout**) can be redefined by the user. More information on
 Layout insertion in the Meerkat library can be found [here](https://github.com/Anastassija/Meerkat/wiki/layout).
 
+We can parse an input string, say "(())", using the `parse` method. The parse function returns an instance of
+`Either[ParseSuccess, ParseError]` which encapsulates either a parse success or a parse error. We can use Scala pattern matching to process the result of parsing:
+
+```scala
+parse(S, "(())") match {
+    case Right(success) => println(success.root)
+    case Left(error)    => println(error)
+    }
+```
+
+A `ParseSuccess` contains the root of the created parse tree, accessible via `root`, and some statistics about parsing, such as number of nodes and ambiguities.
 
 
 
