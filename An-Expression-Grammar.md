@@ -82,7 +82,7 @@ val E: OperatorNonterminal
       )
 ```
 
-As can be seen from this example, operators that have the same priority are put in the same associativity group, e.g, left ( E ~ "*" ~ E | E ~ "/" ~ E )
+As can be seen from this example, operators that have the same priority are put in the same associativity group, e.g, `left ( E ~ "*" ~ E | E ~ "/" ~ E )`
 
 
 
