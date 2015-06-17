@@ -49,14 +49,24 @@ def prettyPrint(t: Tree): String = t match {
    // S ::= "(" S ")"
    case Appl(Prod(Sort("S"), List(Term("("), Term("S"), Term(")")), 
              List(_, S, _))                 =>  """|(
-                                                   |  ${prettyPrint()}
+                                                   |  ${prettyPrint(S)}
                                                    |)""".stripMargin
    // S ::= epsilon
    case Appl(Prod(Sort("S"), List()), _)    => ""
 }
 ```
 
+While you can always traverse the produced tree, it is often more convenient to embed your desired actions directly into the grammar using [Semantic Actions](https://github.com/Anastassija/Meerkat/wiki/semantic-actions).
 
+```scala
+val S: Nonterminal & String = 
+  syn ( "(" ~ S ~ ")"   & { x =>  """|(
+                                     |  $x
+                                     |)""".stripMargin 
+                          }  
+      | epsilon         ^ { "" } 
+      )
+```
 
 
 
