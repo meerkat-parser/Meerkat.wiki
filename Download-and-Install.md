@@ -1,7 +1,7 @@
 ### From source
 Currently the Meerkat library is under active development, and the only way to use it is to build it from source:
 
-1. Install [SBT](http://www.scala-sbt.org/) (You can find the instructions how to start with SBT [here])(http://www.scala-sbt.org/release/tutorial/)
+1. Install [SBT](http://www.scala-sbt.org/) (You can find the instructions how to start with SBT [here](http://www.scala-sbt.org/release/tutorial/)
 2. Clone the repository `git@github.com:Anastassija/Meerkat.git`
 3. Go to the Meerkat directory and run `sbt publishLocal`. This command will build the project, package it and puts the binary files in your local repository. 
 
