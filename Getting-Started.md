@@ -47,11 +47,12 @@ can traverse the parse tree and pretty print the brackets.
 ```scala
 def prettyPrint(t: Tree): String = t match {
    // S ::= "(" S ")"
-   case Appl(Prod(Sort("S"), List(Term("("), Term("S"), Term(")")), List(_, S, _)) =>  """|(
-                                                                                          |  ${prettyPrint()}
-                                                                                          |)""".stripMargin
+   case Appl(Prod(Sort("S"), List(Term("("), Term("S"), Term(")")), 
+             List(_, S, _))                 =>  """|(
+                                                   |  ${prettyPrint()}
+                                                   |)""".stripMargin
    // S ::= epsilon
-   case Appl(Prod(Sort("S"), List()), _)                                           => ""
+   case Appl(Prod(Sort("S"), List()), _)    => ""
 }
 ```
 
