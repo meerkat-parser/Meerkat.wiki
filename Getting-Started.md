@@ -9,9 +9,13 @@ The first step is to create a Scala Object and add the necessary imports:
 import org.meerkat.Syntax._
 import org.meerkat.parsers._
 import Parsers._
-import DefaultLayout._
 
 object MeerkatExample {
   // Parser definitions come here
 }
 ```
+
+### Balancing parenthesis
+As the first example, let's write a parser that recognizes balanced parenthesis.
+
+
