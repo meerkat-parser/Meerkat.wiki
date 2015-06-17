@@ -16,6 +16,24 @@ object MeerkatExample {
 ```
 
 ### Balancing parenthesis
-As the first example, let's write a parser that recognizes balanced parenthesis.
+As the first example, let's write a parser that recognizes balanced parenthesis. We can directly
+write the grammar in Scala using the Meerkat library:
 
-This is AWESOME! Bring on the kittens.
+```scala
+val S: Nonterminal = 
+  syn ( "(" ~ S ~ ")" )
+      | epsilon
+```
+
+The `syn` function defines a nonterminal and assigns it to `S`. Since the definition of `S` is recursive, we
+need to define the return type explicitly, as required by Scala. `S` has two alternatives: the first alternative defines the balanced parentheses and the second alternative produces an empty string, which effectively terminates 
+the recursion in the first alternative. The `~` combinator defines the sequence and `|` defines alternation.
+Note that the `~` combinator also allows arbitrary whitespace and comments between the symbols. The default whitespace and comment (which we refer to as **Layout**) can be redefined by the user. More information on
+Layout insertion in the Meerkat library can be found [here](https://github.com/Anastassija/Meerkat/wiki/layout).
+
+
+
+
+
+
+
