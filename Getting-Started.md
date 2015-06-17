@@ -15,7 +15,7 @@ object MeerkatExample {
 }
 ```
 
-### Balancing parenthesis
+### Balanced parenthesis
 As the first example, let's write a parser that recognizes balanced parenthesis. We can directly
 write the grammar in Scala using the Meerkat library:
 
@@ -33,7 +33,7 @@ Note that the `~` combinator also allows arbitrary whitespace and comments betwe
 Layout insertion in the Meerkat library can be found [here](https://github.com/Anastassija/Meerkat/wiki/layout).
 
 We can parse an input string, say "(())", using the `parse` method. The parse function returns an instance of
-`Either[ParseSuccess, ParseError]` which encapsulates either a parse success or a parse error. We can use Scala pattern matching to process the result of parsing:
+`Either[ParseError, ParseSuccess]` which encapsulates either a parse success or a parse error. We can use Scala pattern matching to process the result of parsing:
 
 ```scala
 parse(S, "(())") match {
@@ -42,7 +42,9 @@ parse(S, "(())") match {
     }
 ```
 
-A `ParseSuccess` contains the root of the created parse tree, accessible via `root`, and some statistics about parsing, such as number of nodes and ambiguities.
+A `ParseSuccess` contains the root of the created parse tree, accessible via `root`, and some statistics about parsing, such as the number of nodes in the parse tree and ambiguities. 
+The format of the parse trees Meerkat Parsers produce is explained [here](https://github.com/Anastassija/Meerkat/wiki/parse-tree) in detail. In this section, we just show how you
+can traverse the parse tree and pretty print the brackets.
 
 
 
