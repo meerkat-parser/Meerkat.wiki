@@ -18,4 +18,4 @@ object MeerkatExample {
 ### Balancing parenthesis
 As the first example, let's write a parser that recognizes balanced parenthesis.
 
-
+This is AWESOME! Bring on the kittens.
