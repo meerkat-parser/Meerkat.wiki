@@ -1,12 +1,16 @@
-To build the Meerkat library we have currently the following options:
-
 ### From source
-Currently the only way to use the Meerkat library is to build it from the source.
-You need to first install [SBT](http://www.scala-sbt.org/). To build the Meerkat library,
-clone the repository, and run `sbt package`.
+Currently the Meerkat library is under active development, and the only way to use it is to build it from source:
 
-### Binary
-A pre-built binary file is available [here](https://github.com/Anastassija/Meerkat/blob/master/meerkat_2.11-0.1.0.jar). Note that Meerkat parsers rely on the [DSInfo](https://bitbucket.org/inkytonik/dsinfo/) library,
-which should be in the class path.
-In the near future we plan to publish the library in Maven Central so that
-you can use it in your SBT definition.
+1. Install [SBT](http://www.scala-sbt.org/) (You can find documentation how to start with SBT [here](http://www.scala-sbt.org/release/tutorial/)
+2. Clone the repository `git@github.com:Anastassija/Meerkat.git`
+3. Go to the Meerkat directory and run `sbt publishLocal`. This command will build the project, package it and puts the binary files in your local repository. 
+
+### Dependent projects
+If you want to write a parser using the Meerkat library, add the following dependencies to your SBT file:
+
+```sbt
+"org.meerkat" % "meerkat_2.11" % "0.1.0",
+"org.bitbucket.inkytonik.dsinfo" %% "dsinfo" % "0.4.0"
+```
+
+Also, set the Scala version to 2.11: `scalaVersion := "2.11.6"`
