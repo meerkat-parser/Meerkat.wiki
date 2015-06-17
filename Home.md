@@ -7,5 +7,5 @@ Welcome to the Meerkat wiki!
 * [Benchmark](benchmark)
 * [Parse Tree](parse-tree)
 * [Semantic Actions](semantic-actions)
-* [Grammars](grammars)
+* [An Expression Grammar](an-expression-grammar)
 * [Theory](theory)
