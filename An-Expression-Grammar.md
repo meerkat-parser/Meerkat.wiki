@@ -82,7 +82,7 @@ val E: OperatorNonterminal
       )
 ```
 
-As can be seen from this example, operators that have the same priority are put in the same associativity group, e.g, `left ( E ~ "*" ~ E | E ~ "/" ~ E )`
+As can be seen from this example, operators that have the same priority are put in the same associativity group, e.g, `left ( E ~ "*" ~ E | E ~ "/" ~ E )`. More information about operator precedence in Meerkat parsers can be found [here](https://github.com/Anastassija/Meerkat/wiki/operator-precedence).
 
 
 
