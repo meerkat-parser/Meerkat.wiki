@@ -63,4 +63,27 @@ we have specified the return type as `val E: Nonterminal`. The `|` and `~` combi
 left recursion and memoization. In Meerkat parsers, terminals can be represented by String, as in `"^"` or
 regular expressions, as in `"[0-9]".r`.
 
+Now we use the `|>`, `left`, and `right` to specify priority, left and right associativity, respectively.
+Note that all these combinators operate on the whole alternative, rather than just operators, as is the case
+in Yacc for example. This way we don't need to distinguish between unary and binary minus, say, as it is clear
+from the rule they appear in. To add operator precedence information, we need to first change the parser type
+to `OperatorNonterminal`, and then replace the alternative combinator, `|`, with `|>`, and specify left and right associativity. 
+
+```scala
+val E: OperatorNonterminal
+= syn ( right ( E ~ "^" ~ E )
+      |> "-" ~ E 
+      |> left ( E ~ "*" ~ E 
+      | E ~ "/" ~ E )
+      |> left ( E ~ "+" ~ E 
+      | E ~ "-" ~ E )
+      | "(" ~ E ~ ")"
+      | "[0-9]".r
+      )
+```
+
+As can be seen from this example, operators that have the same priority are put in the same associativity group, e.g, left ( E ~ "*" ~ E | E ~ "/" ~ E )
+
+
+
 
