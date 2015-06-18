@@ -16,12 +16,19 @@ To support automatic layout insertion, our binary sequence combinator ```~``` de
 To define a parser for layout, function ```layout```, which is similar to ```syn```, can be used as follows:
 
 ```scala
-   implicit val L = layout { """\s?""".r }
+implicit val L = layout { """\s?""".r }
 
-   val E: Nonterminal = syn ( E ~ "*" ~ E
-                            | E ~ "+" ~ E
-                            | Num )
+val E: Nonterminal = syn ( E ~ "*" ~ E
+                         | E ~ "+" ~ E
+                         | Num )
 ```
 
 In this case, we use scala regular expression to define layout as optional whitespace. The result of ```layout``` is of type ```Layout```. Also note that ```L``` is declared as an implicit value, and nonterminal parser ```E``` can be defined as if no layout exists. 
 
+Our library provides a default definition of layout, which uses the following scala regular expression
+
+```scala
+"""((/\*(.|[\r\n])*?\*/|//[^\r\n]*)|\s)*""".r
+```
+
+If no layout is defined in the scope of the grammar, the default layout will be passed to ```~```.
