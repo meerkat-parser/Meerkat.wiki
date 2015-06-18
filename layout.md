@@ -10,3 +10,18 @@ In single-phase parsing, there is no separate lexing phase, and a parser has to 
         | Num
 
 Such layout insertion can also be done automatically. Our library supports automatic layout insertion, which can be conveniently used for the most parts of a grammar, manual layout insertion, and no layout insertion.
+
+To support automatic layout insertion, our binary sequence combinator ```~``` declares an implicit parameter of type ```Layout```, so that a parser for layout, defined in the scope of (a part of) the grammar, can be implicitly passed to ```~```. Sequence combinator ```~``` uses this parser and a more basic sequence combinator ```~~``` to compose two argument parsers inserting layout between them.
+
+To define a parser for layout, function ```layout```, which is similar to ```syn```, can be used as follows:
+
+```scala
+   implicit val L = layout { """\s?""".r }
+
+   val E: Nonterminal = syn ( E ~ "*" ~ E
+                            | E ~ "+" ~ E
+                            | Num )
+```
+
+In this case, we use scala regular expression to define layout as optional whitespace. The result of ```layout``` is of type ```Layout```. Also note that ```L``` is declared as an implicit value, and nonterminal parser ```E``` can be defined as if no layout exists. 
+
