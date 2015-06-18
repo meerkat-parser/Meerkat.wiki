@@ -45,15 +45,14 @@ can traverse the parse tree and pretty print the brackets.
 ### Pretty printing balanced parentheses
 
 ```scala
-def prettyPrint(t: Tree): String = t match {
-   // S ::= "(" S ")"
-   case Appl(Prod(Sort("S"), List(Term("("), Term("S"), Term(")")), 
-             List(_, S, _))                 =>  """|(
-                                                   |  ${prettyPrint(S)}
-                                                   |)""".stripMargin
-   // S ::= epsilon
-   case Appl(Prod(Sort("S"), List()), _)    => ""
-}
+  def prettyPrint(t: Tree, i: Int): String = t match {
+    // S ::= "(" S ")"
+    case RuleNode(Rule(Nt("S"), Sequence(Term("("), Nt("S"), Term(")"))), 
+                  List(_, s, _)) => s"${" " * i}(\n${prettyPrint(s, i + 2)}${" " * i})\n" 
+
+    // S ::= epsilon                                                   
+    case RuleNode(Rule(Nt("S"), Sequence(Term("epsilon"))), _)    => ""
+  }}
 ```
 
 While you can always traverse the produced tree, it is often more convenient to embed your desired actions directly into the grammar using [Semantic Actions](https://github.com/Anastassija/Meerkat/wiki/semantic-actions).
