@@ -31,4 +31,4 @@ Our library provides a default definition of layout, which uses the following sc
 """((/\*(.|[\r\n])*?\*/|//[^\r\n]*)|\s)*""".r
 ```
 
-If no layout is defined in the scope of the grammar, the default layout will be passed to ```~```.
+If no layout is defined in the scope of the grammar, the default layout will be passed to ```~```. Note that the default layout will also be used if ```syn``` is accidentally used in place of ```layout```, or ```implicit``` keyword is missing.
