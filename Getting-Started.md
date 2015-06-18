@@ -50,7 +50,8 @@ def prettyPrint(t: Tree, i: Int): String = t match {
     case RuleNode(Rule(Nt("S"), Sequence(Term("("), Nt("S"), Term(")"))), 
                                 List(_, s, _)) => s"""|${" " * i}(
                                                       |${prettyPrint(s, i + 2)}
-                                                      |${" " * i})""".stripMargin
+                                                      |${" " * i})
+                                                      """.stripMargin
     // S ::= epsilon                                                   
     case RuleNode(Rule(Nt("S"), Sequence(Term("epsilon"))), _)    => ""
 }
