@@ -1,0 +1,1 @@
+Traditionally, programming languages define whitespace and comment. Whitespaces and comments, that we refer to as layout, can appear anywhere in a program, and in many programming languages these parts of the program do not affect the program execution semantics, and therefore, insignificant.
