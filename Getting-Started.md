@@ -52,7 +52,7 @@ val Term = TerminalSymbol
 ```
 
 ```scala
-def prettyPrint(t: Tree, i: Int): String = t match {
+def prettyPrint(t: Tree, i: Int = 0): String = t match {
     // S ::= "(" S ")"
     case RuleNode(Rule(Nt("S"), Sequence(Term("("), Nt("S"), Term(")"))), 
                                 List(_, s, _)) => s"""|${" " * i}(
