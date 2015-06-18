@@ -3,7 +3,7 @@ Traditionally, programming languages define whitespace and comment. Whitespaces 
     1 + 2 * 3 // equal to 7!
 instead of ```1+2*3```.
 
-In traditional, two phase parsing, a lexer (the lexing phase) produces a stream of tokens throwing out the layout, and the grammar is written if no layout exists. In single-phase parsing, there is no separate lexing phase, and a parser has to explicitly deal with layout. For example, a nonterminal defining layout, say ```LAYOUT```, can be inserted between each two symbols in the grammar rules:
+In traditional, two phase parsing, a lexer (the lexing phase) produces a stream of tokens throwing out the layout, and the grammar (parser) is written if no layout exists. In single-phase parsing, there is no separate lexing phase, and a parser has to explicitly deal with layout. For example, a nonterminal defining layout, say ```LAYOUT```, can be inserted between each two symbols in the grammar rules:
 
     E ::= E LAYOUT '*' LAYOUT E
         | E LAYOUT '+' LAYOUT E
