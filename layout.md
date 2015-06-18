@@ -1,4 +1,4 @@
-Traditionally, programming languages define whitespace and comment. Whitespaces and comments, also referred to as layout, can appear anywhere in a program, and in many programming languages, these parts of the program do not affect the program execution semantics, and therefore, insignificant. For example, in Java one can type:
+Traditionally, programming languages define whitespace and comment. Whitespaces and comments, also referred to as _layout_, can appear anywhere in a program, and in many programming languages, these parts of the program do not affect the program execution semantics, and therefore, insignificant. For example, in Java one can type:
 
     1 + 2 * 3 // equal to 7!
 instead of ```1+2*3```.
