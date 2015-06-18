@@ -45,6 +45,13 @@ can traverse the parse tree and pretty print the brackets.
 ### Pretty printing balanced parentheses
 
 ```scala
+import org.meerkat.tree._
+
+val Nt = NonterminalSymbol
+val Term = TerminalSymbol
+```
+
+```scala
 def prettyPrint(t: Tree, i: Int): String = t match {
     // S ::= "(" S ")"
     case RuleNode(Rule(Nt("S"), Sequence(Term("("), Nt("S"), Term(")"))), 
@@ -68,7 +75,3 @@ val S: Nonterminal & String =
       | epsilon         ^ { "" } 
       )
 ```
-
-
-
-
