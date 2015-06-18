@@ -13,7 +13,7 @@ Such layout insertion can also be done automatically. Our library supports autom
 
 To support automatic layout insertion, our binary sequence combinator ```~``` declares an implicit parameter of type ```Layout```, so that a parser for layout, defined in the scope of (a part of) the grammar, can be implicitly passed to ```~```. Sequence combinator ```~``` uses this parser and a more basic sequence combinator ```~~``` to compose two argument parsers inserting layout between them.
 
-To define a parser for layout, function ```layout```, which is similar to ```syn```, can be used as follows:
+To define a parser for layout, function ```layout``` (which is similar to ```syn```) can be used as follows:
 
 ```scala
 implicit val L = layout { """\s?""".r }
