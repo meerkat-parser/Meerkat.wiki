@@ -63,15 +63,3 @@ def prettyPrint(t: Tree, i: Int = 0): String = t match {
     case RuleNode(Rule(Nt("S"), Sequence(Term("epsilon"))), _)    => ""
 }
 ```
-
-While you can always traverse the produced tree, it is often more convenient to embed your desired actions directly into the grammar using [Semantic Actions](https://github.com/Anastassija/Meerkat/wiki/semantic-actions).
-
-```scala
-val S: Nonterminal & String = 
-  syn ( "(" ~ S ~ ")"   & { x =>  """|(
-                                     |  $x
-                                     |)""".stripMargin 
-                          }  
-      | epsilon         ^ { "" } 
-      )
-```
